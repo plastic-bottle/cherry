@@ -1,0 +1,5 @@
+node_modules/
+dist/
+# Settings (including your Canvas access token), the synced courses, and study guides
+data/
+*.log

@@ -1,0 +1,1404 @@
+/* Cherry's own styles. The design system (tokens, buttons, menus, modals, chips…) is in
+   core/client/base.css, shared with Iris. */
+
+/* ------------------------------------------------------------------ theme: Cherry's reds
+   Everything else in base.css stays as in Iris; only the accent changes, so the two tools are
+   told apart at a glance. Errors move from raspberry to a deeper magenta so they don't read as the
+   accent. */
+:root,
+.light-theme {
+  --accent: #c92a2a;
+  --accent-hover: #a61e1e;
+  --accent-soft: rgba(201, 42, 42, 0.09);
+  --selection: rgba(201, 42, 42, 0.22);
+  --error: #c2255c;
+  --error-strong: #a61e4d;
+  --error-bg: rgba(194, 37, 92, 0.16);
+  --error-line: rgba(194, 37, 92, 0.07);
+}
+/* With a red accent, a red-tinted info banner reads as a warning: keep information neutral. */
+.banner.info {
+  background: var(--code-bg);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #f03e3e;
+    --accent-hover: #ff6b6b;
+    --accent-soft: rgba(240, 62, 62, 0.15);
+    --selection: rgba(240, 62, 62, 0.3);
+    --error: #f06595;
+    --error-line: rgba(240, 101, 149, 0.1);
+  }
+}
+
+/* ------------------------------------------------------------------ course colors */
+.course-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+  background: hsl(var(--course-h, 220) 62% 52%);
+}
+.course-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 550;
+  color: var(--text-muted);
+  white-space: nowrap;
+  flex: none;
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.kind-pdf {
+  color: var(--error);
+}
+.kind-office {
+  color: var(--gap);
+}
+.kind-image,
+.kind-video,
+.kind-audio {
+  color: var(--note);
+}
+.kind-html,
+.kind-guide {
+  color: var(--accent);
+}
+.kind-text,
+.kind-other,
+.kind-folder {
+  color: var(--text-faint);
+}
+
+/* ------------------------------------------------------------------ top bar */
+.sync-state {
+  border: none;
+  background: none;
+  padding: 4px 6px;
+  border-radius: 5px;
+  font: inherit;
+  font-size: 12px;
+  color: var(--text-faint);
+  cursor: pointer;
+}
+.sync-state:hover {
+  background: var(--accent-soft);
+  color: var(--text-muted);
+}
+.sync-state.error {
+  color: var(--error);
+}
+
+/* ------------------------------------------------------------------ library sidebar */
+.sidebar-wrap {
+  flex: none;
+  display: flex;
+  min-width: 0;
+}
+.sidebar {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--panel-2);
+  font-size: 13px;
+}
+.sidebar-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 36px;
+  padding: 0 6px 0 12px;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.sidebar-head .btn {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+.sidebar-head .btn.active {
+  color: var(--accent);
+}
+.sidebar-search {
+  flex: none;
+  padding: 0 8px 8px;
+}
+.sidebar-tree {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding-bottom: 12px;
+}
+.sidebar .sidebar-empty {
+  padding: 12px 14px;
+}
+.sidebar-foot {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border-top: 1px solid var(--border);
+  background: var(--panel);
+}
+.lib-row {
+  text-decoration: none;
+}
+.lib-row.unsynced .file-label {
+  color: var(--text-faint);
+}
+.lib-check {
+  margin: 0 2px 0 0;
+  flex: none;
+  accent-color: var(--accent);
+}
+.lib-count {
+  flex: none;
+  font-size: 11px;
+  color: var(--text-faint);
+  padding-right: 4px;
+}
+.lib-todo {
+  padding-left: 10px;
+  font-weight: 550;
+  margin: 2px 0 4px;
+}
+.lib-course {
+  margin-top: 6px;
+}
+.lib-course-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 8px 0 6px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.lib-course-head:hover {
+  background: var(--accent-soft);
+}
+.lib-subheader {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-faint);
+  padding-top: 6px;
+  padding-bottom: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lib-link {
+  color: var(--text-muted);
+}
+
+/* ------------------------------------------------------------------ panes */
+.panes {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+}
+.tab-pane {
+  min-width: 220px;
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+}
+.tab-pane.focused .pane-tabs {
+  box-shadow: inset 0 2px 0 var(--accent);
+}
+.pane-tabs {
+  padding: 0 4px 0 6px;
+  gap: 4px;
+}
+.pane-tabs.drop {
+  background: var(--accent-soft);
+}
+.tab-strip {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  gap: 2px;
+  align-items: flex-end;
+  height: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tab-strip .tab {
+  flex: 0 1 auto;
+  min-width: 70px;
+  max-width: 230px;
+  padding: 0 6px 0 10px;
+  user-select: none;
+}
+.tab-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tab-close {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  border: none;
+  border-radius: 4px;
+  background: none;
+  color: var(--text-faint);
+  cursor: pointer;
+  padding: 0;
+  opacity: 0;
+}
+.tab:hover .tab-close,
+.tab.active .tab-close {
+  opacity: 1;
+}
+.tab-close:hover {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+.split-btn {
+  align-self: center;
+  flex: none;
+  color: var(--text-muted);
+}
+.pane-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.tab-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ------------------------------------------------------------------ to-do */
+.todo-view,
+.sync-view,
+.doc-view,
+.guide-view {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.todo-toolbar {
+  gap: 4px;
+  overflow-x: auto;
+}
+.todo-toolbar .panel-tabs {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.todo-toolbar .panel-tab,
+.todo-toolbar > .muted,
+.todo-toolbar > .btn {
+  white-space: nowrap;
+  flex: none;
+}
+.todo-body,
+.sync-body {
+  flex: 1;
+  overflow: auto;
+  padding: 10px 14px 32px;
+}
+.todo-group {
+  margin-bottom: 10px;
+}
+.todo-group-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 6px 4px;
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  text-align: left;
+}
+.todo-group-head:hover {
+  color: var(--text);
+}
+.group-overdue > .todo-group-head {
+  color: var(--error);
+}
+.todo-item {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--panel);
+  margin-bottom: 4px;
+  transition: border-color 0.12s;
+}
+.todo-item:hover {
+  border-color: var(--border-strong);
+}
+.todo-item.expanded {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+.todo-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 4px 8px 4px 10px;
+  cursor: pointer;
+}
+/* In a narrow pane, the status chip gives way before anything overflows. */
+.todo-line .chip {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.todo-body {
+  overflow-x: hidden;
+}
+.todo-check {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: var(--ok);
+  cursor: pointer;
+}
+.todo-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+.todo-item.done .todo-title {
+  color: var(--text-muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--text-faint);
+}
+.todo-item.hidden-item {
+  opacity: 0.65;
+}
+.todo-due {
+  flex: none;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  min-width: 96px;
+  text-align: right;
+}
+.todo-due.late {
+  color: var(--error);
+}
+.todo-actions {
+  flex: none;
+  display: flex;
+  gap: 2px;
+  visibility: hidden;
+}
+.todo-line:hover .todo-actions,
+.todo-item.expanded .todo-actions {
+  visibility: visible;
+}
+/* Where an item has no link to open: the button's space, kept. */
+.todo-action-gap {
+  flex: none;
+  width: 22px;
+}
+.todo-detail {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 2px 12px 12px 33px;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.todo-desc {
+  white-space: pre-wrap;
+  max-height: 260px;
+  overflow: auto;
+  width: 100%;
+  color: var(--text);
+  border-left: 2px solid var(--border);
+  padding-left: 10px;
+}
+.todo-quote,
+.proposal-quote {
+  font-size: 13px;
+  line-height: 1.45;
+}
+.todo-attachments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.todo-attachments .btn {
+  max-width: 320px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.proposals {
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--note);
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  background: var(--note-line);
+}
+.proposals-head {
+  margin-bottom: 8px;
+}
+.proposal {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 12px;
+  padding: 8px 0;
+  border-top: 1px solid var(--border);
+}
+.proposal-main {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.proposal-quote {
+  grid-column: 1;
+}
+.proposal-actions {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ------------------------------------------------------------------ documents */
+.doc-toolbar {
+  gap: 8px;
+}
+.doc-name {
+  font-weight: 550;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.doc-places {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.doc-frame-box {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+}
+.doc-frame {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  transform-origin: 0 0;
+  background: var(--pdf-bg);
+}
+.doc-frame.doc-page {
+  background: #fff;
+}
+.doc-image {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: auto;
+  background: var(--pdf-bg);
+}
+.doc-image img,
+.doc-image video {
+  max-width: calc(100% - 48px);
+  max-height: calc(100% - 48px);
+  margin: auto;
+  object-fit: contain;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+.doc-image audio {
+  margin: auto;
+}
+.doc-text {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 14px 18px;
+  background: var(--panel);
+}
+.doc-text-body {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+.doc-office {
+  flex: 1;
+  overflow: auto;
+  padding: 14px 18px 40px;
+  background: var(--pdf-bg);
+}
+.doc-office-note {
+  max-width: 820px;
+  margin: 0 auto 12px;
+}
+.slide-card {
+  max-width: 820px;
+  margin: 0 auto 12px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 16px;
+  white-space: pre-wrap;
+  line-height: 1.5;
+}
+.slide-num {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-faint);
+  margin-bottom: 6px;
+}
+
+/* ------------------------------------------------------------------ study guides */
+.guide-title-input {
+  max-width: 420px;
+}
+.guide-scroll {
+  flex: 1;
+  overflow: auto;
+  background: var(--pdf-bg);
+  padding: 18px 16px 40px;
+  position: relative;
+}
+/* A statement a reference shows, on paper like the guide's. */
+.guide-stmt-pop {
+  width: min(560px, calc(100% - 32px));
+  background: #fff;
+  color: #1c2230;
+  padding: 12px 18px 0;
+}
+.guide-draft-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  font-size: 13px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  min-width: 0;
+}
+.guide-recheck-bar {
+  align-items: flex-start;
+}
+.guide-recheck {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.guide-recheck-bar .guide-recheck {
+  padding-top: 4px;
+}
+.guide-draft-status {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.guide-status {
+  max-width: 820px;
+  margin: 0 auto;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.guide-status > .btn {
+  margin-bottom: 12px;
+}
+.guide-status-actions {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.guide-page {
+  max-width: 820px;
+  margin: 0 auto;
+  background: #fff;
+  color: #1c2230;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18), 0 0 1px rgba(0, 0, 0, 0.2);
+  padding: 40px 52px 56px;
+}
+.guide-meta {
+  max-width: 820px;
+  margin: 14px auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.guide-sources {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.guide-review summary {
+  cursor: pointer;
+}
+.guide-review ul {
+  margin: 6px 0 0;
+  padding-left: 20px;
+}
+.guide-review li + li {
+  margin-top: 3px;
+}
+.guide-review p {
+  margin: 8px 0 0;
+}
+.guide-review h4 {
+  margin: 12px 0 0;
+  font-size: inherit;
+  font-weight: 600;
+}
+.guide-stages table {
+  margin-top: 6px;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.guide-stages th,
+.guide-stages td {
+  padding: 2px 0 2px 20px;
+  text-align: right;
+  font-weight: normal;
+}
+.guide-stages th:first-child {
+  padding-left: 0;
+  text-align: left;
+}
+.guide-stages th[scope="rowgroup"] {
+  padding-top: 8px;
+  font-weight: 600;
+}
+.guide-stages thead th {
+  font-weight: 600;
+}
+.guide-instructions {
+  white-space: pre-wrap;
+  font-size: 13px;
+  color: var(--text-muted);
+  border-left: 2px solid var(--border-strong);
+  padding-left: 10px;
+}
+
+/* The guide itself: readable on screen, and on paper. */
+.guide-content {
+  font-size: 15px;
+  line-height: 1.62;
+}
+.guide-content h1 {
+  font-size: 26px;
+  line-height: 1.25;
+  margin: 0 0 14px;
+  letter-spacing: -0.01em;
+}
+.guide-content h2 {
+  font-size: 20px;
+  margin: 30px 0 10px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #e1e4ea;
+}
+.guide-content h3 {
+  font-size: 16.5px;
+  margin: 22px 0 8px;
+}
+.guide-content h4 {
+  font-size: 15px;
+  margin: 18px 0 6px;
+}
+.guide-content p,
+.guide-content ul,
+.guide-content ol {
+  margin: 0 0 12px;
+}
+.guide-content li {
+  margin: 3px 0;
+}
+.guide-content a {
+  color: #c92a2a;
+}
+.guide-content code {
+  background: #f3f4f7;
+  padding: 0 4px;
+  border-radius: 3px;
+}
+.guide-content pre {
+  background: #f3f4f7;
+  padding: 10px 12px;
+  border-radius: 6px;
+  overflow: auto;
+  font-size: 13px;
+}
+.guide-content pre code {
+  background: none;
+  padding: 0;
+}
+.guide-content blockquote {
+  margin: 0 0 12px;
+  padding: 6px 14px;
+  border-left: 3px solid #c92a2a;
+  background: rgba(201, 42, 42, 0.05);
+}
+.guide-content table {
+  border-collapse: collapse;
+  margin: 0 0 14px;
+  font-size: 14px;
+}
+.guide-content th,
+.guide-content td {
+  border: 1px solid #e1e4ea;
+  padding: 5px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+.guide-content th {
+  background: #f8f9fb;
+}
+.guide-content details {
+  margin: 0 0 12px;
+  padding: 6px 12px;
+  border: 1px solid #e1e4ea;
+  border-radius: 6px;
+  background: #f8f9fb;
+}
+.guide-content summary {
+  cursor: pointer;
+  font-weight: 550;
+  color: #c92a2a;
+}
+.guide-content details[open] summary {
+  margin-bottom: 6px;
+}
+/* Figures the AI draws; not KaTeX's (√, long arrows, wide accents), which their own height sizes. */
+.guide-content svg:not(.katex svg) {
+  max-width: 100%;
+  height: auto;
+}
+.guide-content > svg,
+.guide-content p > svg {
+  display: block;
+  margin: 8px auto 14px;
+}
+.math-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  margin: 0 0 12px;
+}
+.mermaid-block {
+  display: flex;
+  justify-content: center;
+  margin: 10px 0 16px;
+  overflow-x: auto;
+}
+.mermaid-block.mermaid-error {
+  display: block;
+  border: 1px dashed #cdd2da;
+  border-radius: 6px;
+  padding: 8px 10px;
+}
+.mermaid-error-head {
+  font-size: 12px;
+  color: #5d6879;
+  margin-bottom: 6px;
+}
+.mermaid-error pre {
+  margin: 0;
+}
+
+.print-root {
+  background: #fff;
+  min-height: 100%;
+}
+.print-root .guide-page {
+  box-shadow: none;
+  padding: 24px 32px;
+}
+@media print {
+  .print-root .guide-page {
+    padding: 0;
+    max-width: none;
+  }
+  .guide-content h2,
+  .guide-content h3 {
+    break-after: avoid;
+  }
+  .guide-content .mermaid-block,
+  .guide-content svg,
+  .guide-content table,
+  .guide-content details {
+    break-inside: avoid;
+  }
+  .guide-content details > *:not(summary) {
+    display: block;
+  }
+}
+
+/* ------------------------------------------------------------------ dialogs */
+.guide-dialog {
+  width: min(820px, calc(100vw - 32px));
+}
+.guide-mode {
+  margin-bottom: 10px;
+}
+.guide-period {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.guide-courses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.course-toggle {
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  padding: 3px 10px 3px 6px;
+}
+.course-toggle.on {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.course-toggle input {
+  margin: 0;
+  accent-color: var(--accent);
+}
+.date-input {
+  width: 150px;
+  display: inline-block;
+}
+.guide-docs {
+  max-height: 240px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--panel-2);
+  margin-bottom: 6px;
+}
+.guide-docs-empty {
+  padding: 10px 12px;
+}
+.guide-doc {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  font-size: 13px;
+  cursor: pointer;
+  border-bottom: 1px solid var(--border);
+}
+.guide-doc:last-child {
+  border-bottom: none;
+}
+.guide-doc:hover {
+  background: var(--accent-soft);
+}
+.guide-doc.unreadable {
+  color: var(--text-faint);
+  cursor: default;
+}
+.guide-doc input {
+  margin: 0;
+  accent-color: var(--accent);
+}
+.guide-look {
+  flex: none;
+  margin-left: auto;
+  color: var(--text-faint);
+}
+.guide-doc:hover .guide-look {
+  color: var(--text-muted);
+}
+.guide-look:hover {
+  color: var(--accent);
+}
+/* A document looked at from the study guide dialog, over it. */
+.doc-look {
+  display: flex;
+  flex-direction: column;
+  width: min(1100px, calc(100vw - 32px));
+  height: calc(100vh - 48px);
+  padding: 0;
+  overflow: hidden;
+}
+.doc-look-bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 6px 8px 6px 14px;
+  border-bottom: 1px solid var(--border);
+}
+.doc-look-name {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.doc-look-place {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.guide-asks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.ask-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  font-size: 13px;
+  cursor: pointer;
+  user-select: none;
+}
+.ask-chip.on {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.ask-chip input {
+  margin: 0;
+  accent-color: var(--accent);
+}
+.guide-title-field {
+  margin-top: 10px;
+}
+.settings-hint {
+  display: block;
+  font-size: 12px;
+  line-height: 1.45;
+  margin: -2px 0 10px;
+}
+.course-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 220px;
+  overflow: auto;
+  margin-bottom: 6px;
+}
+.course-choice {
+  margin-bottom: 4px;
+}
+
+/* Fields side by side in a dialog shrink with it (a menu's longest choice would make it scroll sideways). */
+.modal .row > .field {
+  min-width: 0;
+}
+.modal .field select,
+.modal .field input {
+  max-width: 100%;
+}
+.modal {
+  overflow-x: hidden;
+}
+
+/* Settings: instructions for the AI, by course */
+.instructions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.instructions-course {
+  gap: 5px;
+}
+.instructions-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* Settings: course websites */
+.website-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 10px;
+}
+.website-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.website-main {
+  flex: 1;
+  min-width: 0;
+}
+.website-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+.website-name a {
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.website-row .small {
+  margin-top: 2px;
+}
+.row.align-end {
+  align-items: flex-end;
+}
+.website-add {
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+.website-add .field {
+  margin-bottom: 0;
+  flex: 0 1 150px;
+  min-width: 0;
+}
+.website-add .field.grow {
+  flex: 1 1 220px;
+}
+.website-add select,
+.website-add input {
+  width: 100%;
+  min-width: 0;
+}
+.website-add > .btn {
+  margin-bottom: 2px;
+}
+.add-dialog {
+  width: min(520px, calc(100vw - 32px));
+}
+
+/* ------------------------------------------------------------------ sync report */
+.sync-when {
+  margin-bottom: 10px;
+}
+.sync-course {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  margin-bottom: 6px;
+  background: var(--panel);
+}
+.sync-course .todo-group-head {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 13.5px;
+  color: var(--text);
+  padding: 8px 10px;
+}
+.sync-course.has-errors {
+  border-left: 3px solid var(--error);
+}
+.sync-detail {
+  padding: 0 12px 10px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 340px;
+  overflow: auto;
+}
+
+/* ------------------------------------------------------------------ toast */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 200;
+  max-width: min(560px, calc(100vw - 32px));
+  padding: 8px 14px;
+  border-radius: 6px;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 13px;
+  box-shadow: var(--shadow);
+}
+
+/* ------------------------------------------------------------------ notices under the top bar (the access token is expiring) */
+.notice-bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px 6px 14px;
+  font-size: 13px;
+  line-height: 1.4;
+  border-bottom: 1px solid var(--border);
+  border-left: 3px solid var(--gap);
+  background: var(--gap-line);
+}
+.notice-bar.error {
+  border-left-color: var(--error);
+  background: var(--error-line);
+}
+.notice-bar .btn {
+  flex: none;
+}
+.notice-text {
+  min-width: 0;
+}
+.token-expiry {
+  margin: -4px 0 10px;
+}
+
+/* ------------------------------------------------------------------ kinds of material (study guide dialog) */
+.kind-tag {
+  flex: none;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 0 6px;
+  border-radius: 4px;
+  min-width: 62px;
+  text-align: center;
+  color: var(--kind, var(--text-muted));
+  background: color-mix(in srgb, var(--kind, var(--text-faint)) 12%, transparent);
+}
+.kind-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--kind, var(--text-faint));
+}
+.kind-tag-lecture { --kind: var(--note); }
+.kind-tag-pset { --kind: var(--gap); }
+.kind-tag-solutions { --kind: var(--ok); }
+.kind-tag-exam { --kind: var(--error); }
+.kind-tag-recitation { --kind: #0c8599; }
+.kind-tag-reading { --kind: #7048e8; }
+.kind-tag-info,
+.kind-tag-other { --kind: var(--text-muted); }
+@media (prefers-color-scheme: dark) {
+  .kind-tag-recitation { --kind: #3bc9db; }
+  .kind-tag-reading { --kind: #b197fc; }
+}
+.ask-chip .chip-count {
+  font-size: 11px;
+  color: var(--text-faint);
+}
+.ask-chip.on .chip-count {
+  color: inherit;
+  opacity: 0.75;
+}
+button.ask-chip {
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  color: var(--text);
+}
+button.ask-chip.on {
+  color: var(--accent);
+}
+.guide-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 4px 0 8px;
+}
+.guide-kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.guide-search .input {
+  flex: 1;
+}
+.guide-docs {
+  max-height: 300px;
+}
+.guide-group-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+}
+.guide-group-head input {
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+/* ------------------------------------------------------------------ files linked to a to-do item */
+.todo-file {
+  flex: none;
+  color: var(--text-muted);
+}
+.todo-file:hover {
+  color: var(--accent);
+}
+.item-files {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  width: 100%;
+}
+.file-chip {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--panel);
+}
+.file-chip.found {
+  border-style: dashed;
+}
+.file-chip-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  height: 26px;
+  padding: 0 4px 0 8px;
+  border: none;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.file-chip-open:hover {
+  color: var(--accent);
+}
+a.file-chip-open {
+  padding-right: 8px;
+  text-decoration: none;
+}
+.file-chip-x {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 26px;
+  border: none;
+  border-left: 1px solid var(--border);
+  background: none;
+  color: var(--text-faint);
+  cursor: pointer;
+}
+.file-chip-x:hover {
+  color: var(--error);
+}
+.file-picker {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+  width: min(460px, 100%);
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel-2);
+}
+.file-picker .input {
+  margin-bottom: 4px;
+}
+.file-picker > .btn {
+  align-self: flex-end;
+}
+.file-picker-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 5px 8px;
+  border: none;
+  border-radius: 5px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+.file-picker-row:hover {
+  background: var(--accent-soft);
+}
+.file-picker-row .muted {
+  flex: none;
+  max-width: 45%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ai-tag {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 0 4px;
+  border-radius: 3px;
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.todo-detail-actions {
+  display: flex;
+  gap: 6px;
+}
+.edit-original {
+  margin: 0 0 4px;
+}
